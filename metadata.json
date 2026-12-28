@@ -1,0 +1,8 @@
+{
+  "name": "Entorno RR.HH. · Liceo Complejo Educacional Javiera Carrera",
+  "description": "Plataforma educativa y de gestión de proyectos para la especialidad de Administración de Empresas mención Recursos Humanos del Liceo Complejo Educacional Javiera Carrera.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
