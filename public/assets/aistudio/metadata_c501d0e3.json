@@ -1,0 +1,8 @@
+{
+  "name": "Laboratorio de Circuitos · Refrigeración y Climatización",
+  "description": "Entorno didáctico de simulación eléctrica, control de refrigeración, tableros en riel DIN, diagnóstico con multímetro virtual y generación de planos normalizados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
