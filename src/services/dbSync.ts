@@ -41,7 +41,12 @@ export async function fetchAllFromDB(): Promise<Record<string, unknown> | null> 
         if (deleted && deleted.size > 0) {
           value = value.filter(
             (item) =>
-              !(item && typeof item === 'object' && 'id' in item && deleted.has((item as { id: unknown }).id))
+              !(
+                item &&
+                typeof item === 'object' &&
+                'id' in item &&
+                deleted.has((item as { id: unknown }).id)
+              )
           );
         }
 
