@@ -1,4 +1,4 @@
-const SUPABASE_URL = 'https://supabase.co';
+const SUPABASE_URL = 'https://' + 'lqimvztfsculufrjpkog' + '.supabase.co';
 const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxxaW12enRmc2N1bHVmcmpwa29nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NTY1MDEsImV4cCI6MjExNDAzMjUwMX0.VX0d42CRugUAWWewAY5alHcbOfJbMVtFQ4bvbCzUM9o';
 
