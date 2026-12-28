@@ -2,9 +2,7 @@ const SUPABASE_URL = 'https://lqimvztfsculufrjpkog.supabase.co';
 const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxxaW12enRmc2N1bHVmcmpwa29nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NTY1MDEsImV4cCI6MjExNDAzMjUwMX0.VX0d42CRugUAWWewAY5alHcbOfJbMVtFQ4bvbCzUM9o';
 
-// Prefijo para que si usas este mismo Supabase en varias apps, no se mezclen sus datos
 const APP_PREFIX = 'admin:';
-
 const REST_ENDPOINT = `${SUPABASE_URL}/rest/v1/app_storage`;
 
 const SUPABASE_HEADERS = {
@@ -16,13 +14,16 @@ const SUPABASE_HEADERS = {
 export async function fetchAllFromDB(): Promise<Record<string, unknown> | null> {
   try {
     const res = await fetch(
-      `${REST_ENDPOINT}?select=clave,valor&clave=like.${encodeURIComponent(APP_PREFIX + '%')}`,
+      `${REST_ENDPOINT}?select=clave,valor&clave=like.${APP_PREFIX}*`,
       {
         method: 'GET',
         headers: SUPABASE_HEADERS,
       }
     );
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error('Error leyendo Supabase:', res.status, await res.text());
+      return null;
+    }
 
     const rows = (await res.json()) as Array<{ clave: string; valor: unknown }>;
     const result: Record<string, unknown> = {};
@@ -40,7 +41,8 @@ export async function fetchAllFromDB(): Promise<Record<string, unknown> | null> 
     }
 
     return result;
-  } catch {
+  } catch (err) {
+    console.error('Error de red con Supabase:', err);
     return null;
   }
 }
@@ -60,7 +62,6 @@ export async function syncKeyToDB(
   let finalValue = value;
 
   try {
-    // Fusión multiusuario por ID (igual que en tu servidor SQLite local)
     if (Array.isArray(value) && action !== 'replace') {
       const getRes = await fetch(
         `${REST_ENDPOINT}?select=valor&clave=eq.${encodeURIComponent(dbKey)}`,
@@ -91,7 +92,6 @@ export async function syncKeyToDB(
       }
     }
 
-    // Guardar o actualizar en Supabase (Upsert)
     const upsertRes = await fetch(`${REST_ENDPOINT}?on_conflict=clave`, {
       method: 'POST',
       headers: {
@@ -107,7 +107,9 @@ export async function syncKeyToDB(
       ]),
     });
 
-    if (upsertRes.ok) {
+    if (!upsertRes.ok) {
+      console.error('Error guardando en Supabase:', upsertRes.status, await upsertRes.text());
+    } else {
       try {
         localStorage.setItem(key, JSON.stringify(finalValue));
       } catch {
@@ -115,8 +117,8 @@ export async function syncKeyToDB(
       }
       return finalValue;
     }
-  } catch {
-    // Ignorar si no hay internet momentáneamente
+  } catch (err) {
+    console.error('Error de red al guardar en Supabase:', err);
   }
 
   return finalValue;
